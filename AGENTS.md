@@ -1,7 +1,7 @@
 # AGENTS.md — Pure 系统（pure-os）
 
 > 你在这个目录里只写**系统源码**：`C:\Users\20823\Desktop\Pure系统开发`。
-> 设计依据：`C:\Users\20823\Desktop\系统设计路径.md`（先读 §0.1/§0.2）。
+> 设计依据：`C:\Users\20823\Desktop\Pure系统设计文档\系统设计路径.md`（先读 §0.1/§0.2）。
 
 ## 🌐 GitHub 同步（开发期强制，2026-12-12）
 
@@ -28,6 +28,12 @@
 - **自编译 = 秀肌肉/验证**：Man 写的 bootstrap 编译器只用于证明 Man 能自编译、固定点一致、暴露语言缺陷；**不得替换 `lanc`、不得作为默认**，产物不入库。
 - 新关键字/特性先由 Man 语言 stage0 提供；本项目不自行改编译器。
 - **规则同步**：改完本文件立即运行 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\同步AI规则.ps1`。
+## 📚 设计文档位置
+
+- 系统设计文档：`C:\Users\20823\Desktop\Pure系统设计文档\`（当前只有 `系统设计路径.md`；**暂不重构/不拆章**）
+- 编辑器设计文档：`C:\Users\20823\Desktop\Man编辑器设计文档\`（系统侧只读边界，不写该目录）
+- 不要往系统设计文档目录加临时笔记/截图；需要放 `Man本地文件\`。
+
 ## 硬规则
 
 1. **最终实现语言是 Man。** Rust 只能放 `prototype/`/stage0/工具；C 只能放 `bsp/`/固件/C ABI 边界；不得把 Rust/C 内核当交付。
@@ -44,7 +50,7 @@ Get-Location
 # 必须是 C:\Users\20823\Desktop\Pure系统开发
 ```
 
-- 读 `系统设计路径.md`。
+- 读 `Pure系统设计文档\系统设计路径.md`。
 - 确认 `lanc` 版本和 `man-ui` 版本。
 - 只用编辑工具改源码。
 
