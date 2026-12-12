@@ -15,6 +15,12 @@
 - **不打版本 tag、不按每次变动发 Release、不 bump 版本号**（开发期）。
 - 推送失败（认证/网络）→ 停下报告；不 force push、不改 remote、不重新 init。
 
+
+## 🧰 开发工作区（D54）
+
+- 本仓库提交全部源码/文档/测试/脚本/配置；	arget/、uild/、dist/out/ 等生成物不入库。
+- **不下载 LLVM**：依赖已安装的 Man 语言 full 包（含私有 LLVM/LLD）；运行 环境准备\\检查环境.ps1 检查 lanc。
+- 本仓库不需要大文件下载脚本；需要编译器时先装 Man，找不到 lanc 就停下报告。
 ## 硬规则
 
 1. **最终实现语言是 Man。** Rust 只能放 `prototype/`/stage0/工具；C 只能放 `bsp/`/固件/C ABI 边界；不得把 Rust/C 内核当交付。
