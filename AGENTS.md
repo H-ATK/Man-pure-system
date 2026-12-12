@@ -42,6 +42,8 @@
 - **以后拆仓条件**：驱动 ABI/DDK 稳定 + 至少两个消费者/需要独立发版；届时拆 `Man驱动库` 第五产品，系统只依赖发布包。
 - **不做**一驱动一仓库；不把 Pure 专用内核代码当"可复用驱动"公开。
 - **驱动代码是 Man `.man` 源码**：写驱动不需要改语言编译器源文件；缺 `Volatile/MMIO/fence` 等原语时登记到语言 OQ，由语言 AI 在 stage0 加一次。
+- **驱动覆盖优先级（D58）**：P0 GPIO/UART/定时器/中断/I2C/SPI/PWM/ADC → P1 DMA/MMIO/PCI/framebuffer/block/input/network → P2 USB/audio/RTC；P3 WiFi/GPU/camera 不承诺。
+- **先 HAL/DriverOps + 类驱动，再做具体设备**；平台先 x86 QEMU/UEFI，再选一个 Cortex-M 和一个 SBC；不做全硬件。
 
 ## 硬规则
 
