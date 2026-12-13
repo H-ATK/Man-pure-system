@@ -45,6 +45,14 @@
 - **驱动覆盖优先级（D58）**：P0 GPIO/UART/定时器/中断/I2C/SPI/PWM/ADC → P1 DMA/MMIO/PCI/framebuffer/block/input/network → P2 USB/audio/RTC；P3 WiFi/GPU/camera 不承诺。
 - **先 HAL/DriverOps + 类驱动，再做具体设备**；平台先 x86 QEMU/UEFI，再选一个 Cortex-M 和一个 SBC；不做全硬件。
 
+## 🔒 严格串行（D72，强制）
+
+- **顺序**：语言（1.0+L8+L9+L9.5）→ 编辑器（man-ui U1/U2 + E0–E5）→ Pure（S0–S7）。
+- **上一环 Gate 未过，不写本仓库实现代码**（包括 S0–S2 原型）；只读文档/登记需求。
+- **Pure 起跑线 = Gate-E**（编辑器出口）；不是 L4/L7，也不是“先做个 Rust 原型”。
+- 缺语言能力 → 回语言环节补；不得在 Pure 里用 C/Rust 绕过。
+- 编辑器未就绪前，不写内核/驱动/服务；UI 复用 man-ui 发布包。
+
 ## 硬规则
 
 1. **最终实现语言是 Man。** Rust 只能放 `prototype/`/stage0/工具；C 只能放 `bsp/`/固件/C ABI 边界；不得把 Rust/C 内核当交付。
