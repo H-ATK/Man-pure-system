@@ -11,6 +11,7 @@
 - **原生应用策略（N 轨道，D84；D86 修订，2026-12-15）**：原生应用 = **直接在 Pure 上运行、不依赖 VM**，使用 Pure ABI/Host API/man-ui/能力沙箱；**实现语言语言中立（Man/C ABI/WASM/RZ）；Man 是系统级语言，不强制应用用 Man**；N0–N4（SDK/打包 → 第一方应用 → 外部开发者 → 日常原生 → 平台稳定）；**P4 后产品/1.x 生态，不阻塞 P1–P5**；**VM/Windows 兼容是可选旁路**；第一方保底 + 开放 SDK + 失败可回退；**VM 未安装/已移除时 N 门必须能通过**；不做 WebView/Electron 主模型、不让原生依赖 Windows/VM、不把应用框架/注册表/COM 塞进核心（D83）；不承诺原生浏览器/Office/AAA 游戏。详见 Pure 09 章、语言 19 章 D84/D86。
 - **多语言运行时区/兼容边界（MR 轨道，D85，2026-12-15）**：**Man 语言核心不内置其他语言语法/语义/关键字/运行时**；只补通用 C ABI/FFI/托管原语；Pure 以**可选用户态运行时区（RZ）+ 通用 Host API + Provider 契约**承载 Python/Node/JVM/.NET/Lua/WASM 等；profile = hosted/embedded/wasm/vm-backed；**VM 提供者显式标注**；**不进内核/TCB、无全局 PATH/注册表/COM、可删除**；MR0–MR4 属 P4 后/1.x 可选，不阻塞 P1–P5；不做万能语言 ABI、不承诺全语言/现有 Windows-Linux 应用/反作弊/DRM；原生应用不依赖 RZ/VM。详见 Pure 10 章、语言 19 章 D85。
 - **第三方兼容与移植（CC 轨道/PCK，D86，2026-12-15）**：**不强制第三方用 Man**；不复制注册表/COM/PATH；兼容等级 **Pure VM / Pure WASM / Pure Runtime / Pure Native**，**VM 不冒充原生**；PCK=Host API/C ABI 绑定、manifest/包/能力、映射表、UI/门户、RZ/VM 接入、测试/标签、示例；CC0–CC3 属 P4 后/1.x 可选，不阻塞 P1–P5；不承诺全量应用/游戏/反作弊/DRM/外设；允许闭源；无商店抽成/账号/遥测；兼容层/移植库/VM/RZ 全用户态、不进 TCB、不进核心。详见 Pure 11 章、语言 19 章 D86。
+- **本地用户/权限/Windows-like 桌面（UX 轨道，D87，2026-12-15）**：**完全本地、无云账号/云同步/在线身份/遥测**；安装时创建 **Owner（最高权限；唯一）**；Administrator/Standard/Guest/Custom/Service；**创建用户可指定具体权限**；本地登录/锁屏/切换/注销；UAC-like 提权；应用能力 manifest+用户授权；本地审计/恢复（无云找回）；桌面默认 **Windows-like**、高度可定制（UX2/UX3 沙箱/安全模式/回退）；**UX0/UX1 纳入 P4 日常可用基线；UX2/UX3 为 P4 后/1.x 可选**；不进内核/TCB；不阻塞 Gate-L/Gate-S；**不是 Win32/注册表/COM 兼容**；**VM 未安装时 UX0/UX1 必须可运行**。详见 Pure 12 章、语言 19 章 D87。
 - **不可逆核心一次性进 1.0；可选增量不进 1.0**。Pure Gate-S/P 未开始；**Gate-L/Gate-E 未过不写 Pure 代码**（D72）。
 
 ## 🌐 GitHub 同步（开发期强制，2026-12-12）
@@ -40,9 +41,9 @@
 - **规则同步**：改完本文件立即运行 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\同步AI规则.ps1`。
 ## 📚 设计文档位置
 
-- 系统设计文档：`C:\Users\20823\Desktop\Pure系统设计文档\`（`系统设计路径.md` 总纲 + 01–11 细化章）
+- 系统设计文档：`C:\Users\20823\Desktop\Pure系统设计文档\`（`系统设计路径.md` 总纲 + 01–12 细化章）
 - 编辑器设计文档：`C:\Users\20823\Desktop\Man编辑器设计文档\`（系统侧只读边界，不写该目录）
-- R3 细化章：`C:\Users\20823\Desktop\Pure系统设计文档\01-语言子集与实现契约.md`、`02-驱动模型与ABI.md`、`03-构建、镜像与调试链.md`、`04-Gate-S验收与三环出口.md`、`05-微内核与IPC.md`、`06-能力与内存.md`、`07-最小内核要塞、个人可用路线与退出策略.md`、`08-本地AI小模型与事件代理.md`、`09-原生应用策略.md`、`10-多语言运行时区.md`、`11-第三方兼容与移植策略.md`
+- R3 细化章：`C:\Users\20823\Desktop\Pure系统设计文档\01-语言子集与实现契约.md`、`02-驱动模型与ABI.md`、`03-构建、镜像与调试链.md`、`04-Gate-S验收与三环出口.md`、`05-微内核与IPC.md`、`06-能力与内存.md`、`07-最小内核要塞、个人可用路线与退出策略.md`、`08-本地AI小模型与事件代理.md`、`09-原生应用策略.md`、`10-多语言运行时区.md`、`11-第三方兼容与移植策略.md`、`12-用户、会话、权限与桌面.md`
 - UI 库开发清单：`C:\Users\20823\Desktop\Man语言ui库-开发规划清单.md`（系统只做 U3/U4，消费 U1/U2 发布包，不写 UI 控件）
 - 不要往系统设计文档目录加临时笔记/截图；需要放 `Man本地文件\`。
 
