@@ -3,6 +3,24 @@
 > 你在这个目录里只写**系统源码**：`C:\Users\20823\Desktop\Pure系统开发`。
 > 设计依据：`C:\Users\20823\Desktop\Pure系统设计文档\系统设计路径.md`（先读 §0.1/§0.2）。
 
+## 🧹 轮末清理测试孤儿进程（强制；2026-12-15 用户要求）
+
+> **每轮结束时必须把测试时启动的孤儿程序关掉**；否则残留进程会持续占用 CPU/GPU/内存。**未清理 = 本轮未完成，不得进入下一轮。**
+
+- **检查**：本轮测试启动的 QEMU/测试 VM、`lanc`（含 lsp/dap/run 子进程）、`a.out`（`lanc-*` 临时目录生成）、驱动/服务/安装器/镜像/串口/日志测试进程、后台 `powershell`/`cmd`/`sh` 脚本、DSH 后台作业，全部收尾。
+- **先查后杀**：
+  ```powershell
+  Get-CimInstance Win32_Process | Where-Object {
+    $_.Name -eq 'a.out' -or $_.Name -match '^(lanc|qemu-system|qemu-img)' -or
+    $_.CommandLine -match 'lanc-\d+|man-temp|target\\debug|qemu-system'
+  } | Select-Object ProcessId,ParentProcessId,Name,CreationDate,CommandLine | Format-List
+  Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Id,ProcessName,CPU,StartTime
+  ```
+  核对命令行/路径/父进程后按 PID 清理：`Stop-Process -Id <pid> -Force`（必要时 `taskkill /PID <pid> /T /F`）；PowerShell 作业 `Get-Job | Stop-Job | Remove-Job`；DSH 后台作业 `job_kill`；Linux/WSL 用 `ps -eo pid,ppid,pgid,etime,pcpu,cmd` 后只杀自己的 PID/PGID。
+- **禁止**无差别按名杀（`Stop-Process -Name a.out` / `pkill qemu` 等）：会误杀并行 AI、其他项目或用户程序；QEMU/VM 先确认归属；拿不准先报告 PID/命令行。
+- **测试写法**：不 detach；超时/看门狗；`try/finally` 或 trap 回收子进程树；QEMU/VM 必须带超时并强制结束；串口/日志/安装器/服务测试显式收尾；临时目录清理；不要用孤儿进程当常驻服务。
+- **收尾证据**：轮次汇报写清理前后候选进程数、已杀 PID/名称/原因、确认无本仓库测试孤儿；清不掉就报告并阻塞下一轮。语言仓库 2026-12-15 曾发现 10 个孤儿 `a.out`（`lanc-*` 临时目录）持续占 CPU，已清理。
+
 ## 🧭 版本口径与 1.0 范围（2026-12-15，用户明确；D82）
 
 - **当前没有任何已发布版本**；当前开发主线=未来 1.0 本体；1.0 未发布。
