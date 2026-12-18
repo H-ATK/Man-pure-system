@@ -2,6 +2,8 @@
 
 > 你在这个目录里只写**系统源码**：`C:\Users\20823\Desktop\Pure系统开发`。
 > 设计依据：`C:\Users\20823\Desktop\Pure系统设计文档\系统设计路径.md`（先读 §0.1/§0.2）。
+>
+> **2026-12-18 办公优先（用户决定）**：Pure 首个产品楔子 = **办公**（个人/家庭办公 + 小微企业）；新增 **P-O（Office Preview）** 优先门；W2/GPU/游戏与原生 Vulkan/3D 后置；**D72 顺序（Gate-L → Gate-E → Gate-S）与 Gate-E 前置本次不变**；详见 `Pure系统设计文档\18-办公优先产品路线.md`。办公 MVP 不依赖原生 Vulkan/3D；Windows/Office 走 guest/BYOL。
 
 ## 🧹 轮末清理测试孤儿进程（强制；2026-12-15 用户要求）
 
