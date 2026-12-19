@@ -1,5 +1,7 @@
 # AGENTS.md — Pure 系统（pure-os）
 
+> **2026-12-19 ED-59 原生应用/`.gm` 可执行格式**：`.gm` = Pure 原生可执行文件（应用/游戏，类比 `.exe`；非 PE/非启动镜像）；软件/游戏厂商主动适配原生（Man-App/C ABI/WASM/RZ；Native Game SDK/Protected Session）；W0/W1 仅旧 `.exe`/办公/非竞技；Windows 内核 AC 不支持；`.gm` 应用平台 BOMB 必须，原生游戏/W2/GPU/反作弊 P3/发射后；详见 `设计文档/21-原生应用、.gm可执行格式与厂商适配.md`。
+
 > **2026-12-19 ED-58 受保护会话/厂商反作弊**：不做内核反作弊/不兼容 Windows 内核反作弊；Pure Protected Session（TPM 度量/远程证明+受保护显示/输入+IOMMU+签名模块+厂商用户态 Guard+服务器权威）；厂商适配 Pure；排位需 Pure 原生受保护会话，W0/W1 仅办公/非竞技；W2/GPU/游戏 P3/发射后，不改 BOMB-01 must；详见 `设计文档/20-受保护会话与厂商反作弊.md`。
 
 > **2026-12-19 ED-56（Man 双版本）**：**Man System（系统版）**只做系统级；**Man-App（应用版，专用于 Pure 系统应用）**是 Pure 应用官方语言；同源 edition/独立应用 SDK/运行时/验收，不并入 Gate-L；第三方仍可 C ABI/WASM/RZ/VM；BOMB-01 前 Man-App 初具雏形且稳定；详见 `Man语言开发\规划清单\Man-App应用版路线.md`。
