@@ -67,12 +67,12 @@
 - 系统 UI 库开发清单：`C:\Users\20823\Desktop\pure系统ui库`（`Man-ui-pure-system`；U3/U4）；应用 UI 库另仓 `Man-ui-application`（`Man语言ui库`）；嵌入式 UI 库另仓 `Man-ui-embedded`（`embedded系统ui库`）；Pure 只消费系统 UI，不消费应用/嵌入式 UI；不写 UI 控件源码
 - 不要往系统设计文档目录加临时笔记/截图；需要放 `Man本地文件\`。
 
-## 🚗 驱动库策略（D57）
+## 🚗 驱动库策略（D57；2026-12-19 ED-51 直接拆）
 
-- **现在驱动源码放本仓库 `drivers/`**，按"驱动核心 + DriverOps/OS 胶水"写成可移植驱动包；不依赖 Pure 内核内部符号。
-- **启动必需驱动留在系统树**：console/定时器/中断控制器/早期 UART，避免"开机先加载驱动"的循环依赖。
-- **以后拆仓条件**：驱动 ABI/DDK 稳定 + 至少两个消费者/需要独立发版；届时拆 `Man驱动库` 第五产品，系统只依赖发布包。
-- **不做**一驱动一仓库；不把 Pure 专用内核代码当"可复用驱动"公开。
+- **驱动实现不在本仓库**：四驱动库仓 `Man-driver-core`（HAL/核心）、`Man-driver-common`（便携外设）、`Man-driver-iso`（ISO/Pure 系统驱动，**含 Pure 专用/启动必需驱动**）、`Man-driver-embedded`（嵌入式）；本仓库只保留**驱动宿主/DriverOps/ABI 胶水/系统集成/镜像打包**；系统消费 iso 驱动库发布包（+ common）。
+- **启动必需驱动实现归 `Man-driver-iso`**；镜像构建时链接/内置，不形成“开机先加载驱动”的循环；BSP/板级启动代码留 ISO/板级项目。
+- **BSP** 留 ISO/嵌入式/板级项目；不做一驱动一仓库；不建 `Man-driver-pure`；不把 Pure 专用内核代码当通用驱动。
+- **仓库/边界细节**：编辑器 26 章 26.8.8、ED-51；本仓库不再有 `drivers/` 驱动实现（若目录还存在，仅迁移说明/历史）。
 - **驱动代码是 Man `.man` 源码**：写驱动不需要改语言编译器源文件；缺 `Volatile/MMIO/fence` 等原语时登记到语言 OQ，由语言 AI 在 stage0 加一次。
 - **驱动覆盖优先级（D58）**：P0 GPIO/UART/定时器/中断/I2C/SPI/PWM/ADC → P1 DMA/MMIO/PCI/framebuffer/block/input/network → P2 USB/audio/RTC；P3 WiFi/GPU/camera 不承诺。
 - **先 HAL/DriverOps + 类驱动，再做具体设备**；平台先 x86 QEMU/UEFI，再选一个 Cortex-M 和一个 SBC；不做全硬件。
