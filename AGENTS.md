@@ -64,7 +64,7 @@
 - 系统设计文档：`C:\Users\20823\Desktop\Pure系统设计文档\`（`系统设计路径.md` 总纲 + 01–12 细化章）
 - 编辑器设计文档：`C:\Users\20823\Desktop\Man编辑器设计文档\`（系统侧只读边界，不写该目录）
 - R3 细化章：`C:\Users\20823\Desktop\Pure系统设计文档\01-语言子集与实现契约.md`、`02-驱动模型与ABI.md`、`03-构建、镜像与调试链.md`、`04-Gate-S验收与三环出口.md`、`05-微内核与IPC.md`、`06-能力与内存.md`、`07-最小内核要塞、个人可用路线与退出策略.md`、`08-本地AI小模型与事件代理.md`、`09-原生应用策略.md`、`10-多语言运行时区.md`、`11-第三方兼容与移植策略.md`、`12-用户、会话、权限与桌面.md`
-- 系统 UI 库开发清单：`C:\Users\20823\Desktop\pure系统ui库`（`Man-ui-pure-system`；U3/U4）；应用 UI 库另仓 `Man-ui-application`（`Man语言ui库`），Pure 不消费应用 UI；不写 UI 控件源码
+- 系统 UI 库开发清单：`C:\Users\20823\Desktop\pure系统ui库`（`Man-ui-pure-system`；U3/U4）；应用 UI 库另仓 `Man-ui-application`（`Man语言ui库`）；嵌入式 UI 库另仓 `Man-ui-embedded`（`embedded系统ui库`）；Pure 只消费系统 UI，不消费应用/嵌入式 UI；不写 UI 控件源码
 - 不要往系统设计文档目录加临时笔记/截图；需要放 `Man本地文件\`。
 
 ## 🚗 驱动库策略（D57）
@@ -83,7 +83,7 @@
 - **上一环 Gate 未过，不写本仓库实现代码**（包括 S0–S2 原型）；只读文档/登记需求。
 - **Pure 起跑线 = Gate-E**（编辑器出口）；不是 L4/L7，也不是“先做个 Rust 原型”。
 - 缺语言能力 → 回语言环节补；不得在 Pure 里用 C/Rust 绕过。
-- 编辑器未就绪前，不写内核/驱动/服务；Pure 使用系统 UI 库（`Man-ui-pure-system`）发布包；不消费应用 UI（`Man-ui-application`）。
+- 编辑器未就绪前，不写内核/驱动/服务；Pure 使用系统 UI 库（`Man-ui-pure-system`）发布包；不消费应用 UI（`Man-ui-application`）或嵌入式 UI（`Man-ui-embedded`）。
 - **Gate-S 权威清单**：`C:\Users\20823\Desktop\Man三环Gate清单.md`（GS-01..GS-05）。
 
 ## 硬规则
@@ -91,7 +91,7 @@
 1. **最终实现语言是 Man。** Rust 只能放 `prototype/`/stage0/工具；C 只能放 `bsp/`/固件/C ABI 边界；不得把 Rust/C 内核当交付。
 2. **源码边界**：只改本目录。不要写 `Man语言开发/`、`Man编辑器开发/`、`Man-测试`。
 3. **编译器不进内核**：只依赖 `lanc` 工具链/标准库；不复制编译器源码，不链接编译器。
-4. **UI 库不在本仓库**：系统 UI 库在独立仓库 `Man-ui-pure-system`（本地 `pure系统ui库/`）；应用 UI 库另仓 `Man-ui-application`。系统只依赖系统 UI 发布包，不复制源码、不写那些目录，也不要在这里重建 `ui/`。
+4. **UI 库不在本仓库**：系统 UI 库在独立仓库 `Man-ui-pure-system`（本地 `pure系统ui库/`）；应用 UI 库另仓 `Man-ui-application`；嵌入式 UI 库另仓 `Man-ui-embedded`。系统只依赖系统 UI 发布包，不复制源码、不写那些目录，也不要在这里重建 `ui/`。
 5. **隔离**：内核只做机制；驱动/服务/UI 用户态；用户态故障不升级为内核 panic。
 6. **缺能力就停**：Man 未实现的能力先登记到语言路径，不要换语言绕过。
 
