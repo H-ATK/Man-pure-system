@@ -13,7 +13,7 @@
 | # | 入口条件 | 判定依据（只引用，不手写当前值） | 状态 |
 |---|---|---|---|
 | E1 | Gate-L 已过 | `Man语言开发\规划清单\Man三环Gate清单.md` §1 全绿；`status/manifest.json` + `HANDOFF.md` | ⬜ |
-| E2 | Gate-E 已过 | `Man语言开发\规划清单\Man三环Gate清单.md` §2 全绿（应用 UI U0–U2 + E0–E5） | ⬜ |
+| E2 | Gate-E 已过 | `Man语言开发\规划清单\Man三环Gate清单.md` §2 全绿（**应用+编辑器 UI U0–U2 + E0–E5**） | ⬜ |
 | E3 | GL-04c 并发验收已过 | `Man语言开发\设计文档\23` 章 §8.5 退出条件全绿 | ⬜ |
 | E4 | GL-04d Cap 撤销/UserPtr 验收已过 | `Man语言开发\设计文档\17` 章 GL-04d；22 章 GAP-07 关闭 | ⬜ |
 | E5 | 契约/工具链锁定 | 诊断码/CLI/属性契约生成 + `lanc build`/`--kernel-only`/`--boot-image` 可用（`03` 章） | 🟡 工具链命令已有；契约生成未全绿 |
@@ -21,6 +21,8 @@
 | E7 | Pure 硬前置已关闭 | `pure-v2-决定书` §0：GAP-03/07/17/18/20 + **GAP-23（地址空间/syscall/UserPtr）**、**GAP-24（调试）**、**GAP-25（编译器正确性）**；**GL-10 稳定性门（D81：edition/ABI/回归/回滚）**（`23`/`24` 章规范正文 + `22` 章关闭条件） | ⬜ |
 
 **入口规则**：E1–E7 全绿前，Pure 只写文档/登记需求，不写实现；E5/E6 的 🟡 **不等于入口已过**；不得用 Rust/C 原型顶替入口或验收（§2.6）。入口通过后按 GS-M1 → M2 → M3 → M4 顺序推进，跨里程碑不得跳级宣称。
+
+> **S0/M1 顺序（2026-12-19 审查）**：Gate-E 前不写 Pure/ISO B0 实现；入口通过后 **S0/M1 先交付 Pure 引导链 + B0 启动必需驱动（`Man-driver-iso`：early console/timer/APIC/IOAPIC）**，**B0 是 S0/M1 交付/Gate-S 退出前提，不是 Gate-S 入口前置**（避免循环）；**GS-M3 宿主/DriverOps 必须在 B0 后**；运行时 P1 驱动在宿主后；`common` P0 全量不是 B0/Gate-S 前提（core/mock + BSP/镜像必要）；**驱动实现不在 Pure 仓库**（ED-51）。见 `iso驱动库\docs\boot-required-drivers-spec.md`、`pure-driver-host-boundary.md`、编辑器 26.8.8。
 
 ## 2. 判定总则（每项怎么算“过”）
 
