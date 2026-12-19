@@ -1,9 +1,11 @@
 # AGENTS.md — Pure 系统（pure-os）
 
+> **📢 2026-12-19 设计文档/规划清单已迁入项目仓**：本仓设计文档在 `Pure系统开发\设计文档\`；应用+编辑器 UI 规划在 `Man应用ui库\docs\Man应用ui库-开发规划清单.md`；旧 Desktop 路径、`workspace/design` 镜像已失效。完整迁移表见 `Man语言开发\AGENTS.md` 顶部公告。
+
 > 你在这个目录里只写**系统源码**：`C:\Users\20823\Desktop\Pure系统开发`。
-> 设计依据：`C:\Users\20823\Desktop\Pure系统设计文档\系统设计路径.md`（先读 §0.1/§0.2）。
+> 设计依据：`C:\Users\20823\Desktop\Pure系统开发\设计文档\系统设计路径.md`（先读 §0.1/§0.2）。
 >
-> **2026-12-18 办公优先（用户决定）**：Pure 首个产品楔子 = **办公**（个人/家庭办公 + 小微企业）；新增 **P-O（Office Preview）** 优先门；W2/GPU/游戏与原生 Vulkan/3D 后置；**D72 顺序（Gate-L → Gate-E → Gate-S）与 Gate-E 前置本次不变**；详见 `Pure系统设计文档\18-办公优先产品路线.md`。办公 MVP 不依赖原生 Vulkan/3D；Windows/Office 走 guest/BYOL。
+> **2026-12-18 办公优先（用户决定）**：Pure 首个产品楔子 = **办公**（个人/家庭办公 + 小微企业）；新增 **P-O（Office Preview）** 优先门；W2/GPU/游戏与原生 Vulkan/3D 后置；**D72 顺序（Gate-L → Gate-E → Gate-S）与 Gate-E 前置本次不变**；详见 `Pure系统开发\设计文档\18-办公优先产品路线.md`。办公 MVP 不依赖原生 Vulkan/3D；Windows/Office 走 guest/BYOL。
 
 ## 🧹 轮末清理测试孤儿进程（强制；2026-12-15 用户要求）
 
@@ -61,9 +63,9 @@
 - **规则同步**：改完本文件立即运行 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\同步AI规则.ps1`。
 ## 📚 设计文档位置
 
-- 系统设计文档：`C:\Users\20823\Desktop\Pure系统设计文档\`（`系统设计路径.md` 总纲 + 01–12 细化章）
-- 编辑器设计文档：`C:\Users\20823\Desktop\Man编辑器设计文档\`（系统侧只读边界，不写该目录）
-- R3 细化章：`C:\Users\20823\Desktop\Pure系统设计文档\01-语言子集与实现契约.md`、`02-驱动模型与ABI.md`、`03-构建、镜像与调试链.md`、`04-Gate-S验收与三环出口.md`、`05-微内核与IPC.md`、`06-能力与内存.md`、`07-最小内核要塞、个人可用路线与退出策略.md`、`08-本地AI小模型与事件代理.md`、`09-原生应用策略.md`、`10-多语言运行时区.md`、`11-第三方兼容与移植策略.md`、`12-用户、会话、权限与桌面.md`
+- 系统设计文档：`C:\Users\20823\Desktop\Pure系统开发\设计文档\`（`系统设计路径.md` 总纲 + 01–12 细化章）
+- 编辑器设计文档：`C:\Users\20823\Desktop\Man编辑器开发\设计文档\`（系统侧只读边界，不写该目录）
+- R3 细化章：`C:\Users\20823\Desktop\Pure系统开发\设计文档\01-语言子集与实现契约.md`、`02-驱动模型与ABI.md`、`03-构建、镜像与调试链.md`、`04-Gate-S验收与三环出口.md`、`05-微内核与IPC.md`、`06-能力与内存.md`、`07-最小内核要塞、个人可用路线与退出策略.md`、`08-本地AI小模型与事件代理.md`、`09-原生应用策略.md`、`10-多语言运行时区.md`、`11-第三方兼容与移植策略.md`、`12-用户、会话、权限与桌面.md`
 - 系统 UI 库开发清单：`C:\Users\20823\Desktop\pure系统ui库`（`Man-ui-pure-system`；U3/U4）；应用 UI 库另仓 `Man-ui-application`（`Man应用ui库`）；嵌入式 UI 库另仓 `Man-ui-embedded`（`embedded系统ui库`）；Pure 只消费系统 UI，不消费应用/嵌入式 UI；不写 UI 控件源码
 - 不要往系统设计文档目录加临时笔记/截图；需要放 `Man本地文件\`。
 
@@ -84,7 +86,7 @@
 - **Pure 起跑线 = Gate-E**（编辑器出口）；不是 L4/L7，也不是“先做个 Rust 原型”。
 - 缺语言能力 → 回语言环节补；不得在 Pure 里用 C/Rust 绕过。
 - 编辑器未就绪前，不写内核/驱动/服务；Pure 使用系统 UI 库（`Man-ui-pure-system`）发布包；不消费应用 UI（`Man-ui-application`）或嵌入式 UI（`Man-ui-embedded`）。
-- **Gate-S 权威清单**：`C:\Users\20823\Desktop\Man三环Gate清单.md`（GS-01..GS-05）。
+- **Gate-S 权威清单**：`C:\Users\20823\Desktop\Man语言开发\规划清单\Man三环Gate清单.md`（GS-01..GS-05）。
 
 ## 硬规则
 
@@ -102,7 +104,7 @@ Get-Location
 # 必须是 C:\Users\20823\Desktop\Pure系统开发
 ```
 
-- 读 `Pure系统设计文档\系统设计路径.md`。
+- 读 `Pure系统开发\设计文档\系统设计路径.md`。
 - 确认 `lanc` 版本和 `man-ui` 版本。
 - 只用编辑工具改源码。
 
