@@ -1,8 +1,10 @@
-# Pure 系统设计文档（v2.7，2026-12-19 `.gm` 原生可执行/厂商原生适配 ED-59 + ED-58 受保护会话/反作弊）
+# Pure 系统设计文档（v2.8，2026-12-19 默认主色 #8384FF ED-60 + `.gm`/ED-59 + 受保护会话/ED-58）
 > **2026-12-19 UI 库拆分（用户决定；优先于本目录旧 UI 表述）**：Pure 系统 UI 使用**系统 UI 库** `Man-ui-pure-system`（本地 `pure系统ui库`；U3/U4/桌面壳/合成器）；**应用开发 UI 库** `Man-ui-application`（本地 `Man应用ui库`）供应用/编辑器使用；**嵌入式 UI 库** `Man-ui-embedded`（本地 `embedded系统ui库`）供嵌入式开发，Pure 不消费。三 UI 仓不混用。旧文 `man-ui` 按此拆分：系统 UI/桌面壳/合成器 → `Man-ui-pure-system`；原生应用/普通应用界面 → `Man-ui-application`。旧“共用同一核心”作废；共享边界另定。
 
 > **2026-12-19 驱动库直接拆（ED-51）**：驱动实现归四仓 `Man-driver-core`/`common`/`iso`/`embedded`；**Pure 专用驱动归 `Man-driver-iso`**，Pure 仓库只保留驱动宿主/DriverOps/集成/镜像打包；BSP 留 ISO/嵌入式/板级。详见 `02`、`系统设计路径`、编辑器 26.8.8。
 
+> **2026-12-19 默认主色（ED-60）**：Pure 系统 UI/桌面默认主题主色/强调色 = `#8384FF`（与编辑器一致；用户可覆盖；不硬编码进内核/合成器；对比度见 12 章与编辑器 07）。
+>
 > **2026-12-19 原生应用/`.gm`（ED-59）**：新增 `21-原生应用、.gm可执行格式与厂商适配.md`；`.gm` = Pure 原生可执行文件（应用/游戏；不是 PE/启动镜像）；软件/游戏厂商主动适配原生（Man-App/C ABI/WASM/RZ；Native Game SDK；Protected Session）；W0/W1 仅旧 `.exe`/办公/非竞技；Windows 内核 AC 不支持；`.gm` 应用平台 BOMB 必须，原生游戏/W2/GPU/反作弊 P3/发射后。
 >
 > **2026-12-19 受保护会话/反作弊（ED-58）**：新增 `20-受保护会话与厂商反作弊.md`；不做内核反作弊；厂商适配 Pure（Pure Guard SDK/用户态 Guard/服务器权威）；W2/GPU/游戏为 P3/发射后；不改 BOMB-01 must。
