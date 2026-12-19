@@ -1,5 +1,7 @@
 # Man-pure-system
 
+> **2026-12-19 ED-56（Man 双版本）**：**Man System（系统版）**只做系统级；**Man App（应用版，专用于 Pure 系统应用）**是 Pure 应用官方语言；同源 edition/独立应用 SDK/运行时/验收，不并入 Gate-L；第三方仍可 C ABI/WASM/RZ/VM；BOMB-01 前 Man App 初具雏形且稳定；详见 `Man语言开发\规划清单\Man-App应用版路线.md`。
+
 > **📢 2026-12-19 设计文档/规划清单已迁入项目仓**：本仓设计文档在 `Pure系统开发\设计文档\`；应用+编辑器 UI 规划在 `Man应用ui库\docs\Man应用ui库-开发规划清单.md`；旧 Desktop 路径、`workspace/design` 镜像已失效。完整迁移表见 `Man语言开发\AGENTS.md` 顶部公告。
 Man语言开发的pure电脑系统
 
