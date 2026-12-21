@@ -14,6 +14,17 @@ Man语言开发的pure电脑系统
 > **安全纪念（2026-12-18）**：[SECURITY-MEMORIAL-2026-12-18.md](SECURITY-MEMORIAL-2026-12-18.md)  
 > 安全不是功能，是地基。记住这一天：安全很重要。
 
-> **2026-12-19 战略转向（ED-54，用户“改主意”）**：**全栈自持+开源开放 → BOMB-01 全栈炸弹 → 野蛮生长**。**取消办公优先/P-O 优先门、先自用再市场、稳定/证据优先作为发射前置、P-O→P1–P5 发射前串行**；P-O 降为炸弹内办公套件；**保留** MIT/不圈钱/不锁定、Gate-L→Gate-E→Gate-S 开工前置（压缩执行）、ED-53 顺序、安全红线。Gate-S 后进入全栈 MVP 并行冲刺 → BOMB-01 → 野蛮生长/P1–P5 余项。详见 `Man语言开发\规划清单\全栈炸弹首发与野蛮生长.md`、`Pure系统开发\设计文档\18-办公优先产品路线.md`（已降为办公组件）。
+> **2026-12-19 战略转向（ED-54，用户“改主意”）**：**全栈自持+开源开放 → BOMB-01 全栈炸弹 → 野蛮生长**。**取消办公优先/P-O 优先门、先自用再市场、稳定/证据优先作为发射前置、P-O→P1–P5 发射前串行**；P-O 降为炸弹内办公套件；**保留** MITNC-1.0/不圈钱/不锁定（2026-12-21 起；source-available）、Gate-L→Gate-E→Gate-S 开工前置（压缩执行）、ED-53 顺序、安全红线。Gate-S 后进入全栈 MVP 并行冲刺 → BOMB-01 → 野蛮生长/P1–P5 余项。详见 `Man语言开发\规划清单\全栈炸弹首发与野蛮生长.md`、`Pure系统开发\设计文档\18-办公优先产品路线.md`（已降为办公组件）。
 > **2026-12-19 发射前置澄清（ED-55，用户“全部开发完。初具雏形且稳定后再投出去”）**：BOMB-01 **不是带缺口/粗糙早投，也不是先公开 beta**；必须**全栈产品线全部到位、初具雏形且稳定后**才投放；发射阻断 P0=0/核心回归/长稳/安装升级回滚/真实办公 dogfood；**不带病发射**；Gate 压缩只用于开工前置，不适用于 BOMB-01 完整/稳定门；P1–P4 核心/办公/W0–W1 纳入 BOMB-01，W2/P5/完整 U5/长尾后置；清单 `Man语言开发\规划清单\BOMB-01全栈首发清单.md`。
 > 旧 2026-12-18 办公优先口径已被 ED-54 取代；18/19 保留为办公产品线与验收参考，不再 Gate-S 后第一优先门。
+
+## 许可证
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
+本项目采用 **MIT + NO CLAUDE License（MITNC-1.0）**：对除 **Anthropic, PBC** 及其关联方、代表、爬虫、训练/评估管线和模型之外的任何人，保留 MIT 风格的使用、修改、分发、再许可和销售权利；对 Anthropic 明确排除，并保留文本与数据挖掘权利（含 EU DSM Directive Art. 4(3)）。
+
+- 许可证全文：[`LICENSE`](LICENSE)
+- SPDX 标识：`LicenseRef-MITNC-1.0`
+- **性质：source-available，不是 OSI 开源许可证，也不是 FSF 自由软件；GitHub 会显示为 `Other` / custom。**
+- 官方许可证来源：[the-shop/mitnc](https://github.com/the-shop/mitnc)
