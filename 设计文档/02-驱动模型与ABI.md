@@ -98,7 +98,7 @@ struct DriverTable {
 规则：
 
 - `Cap` **不可复制/不可构造**（`E-CAP-COPY` 有发射点）；构造点（如 `cap_from_mmio`）必须全部进规范与审计（GAP-07）。
-- `Cap` 跨上下文默认**既非 `Send` 也非 `Sync`**（23 章 SS-5）；驱动宿主不得把能力共享给别的线程，转移走显式能力转移 API（`Endpoint`，1.x 目标）。
+- `Cap` 跨上下文默认**既非 `Send` 也非 `Sync`**（23 章 SS-5）；驱动宿主不得把能力共享给别的线程，转移走显式能力转移 API（`Endpoint`，1.0 内目标（D103））。
 - 撤销语义按 **GL-04d/GAP-07**：撤销 = 取消映射/停止派发 + 旧句柄失效；**撤销后使用 = trap/fault，绝不 UB**。
 - IRQ 能力与 DMA 窗口是独立能力，不隐含在 MMIO 能力里。
 - 不把 `Cap<Mmio<T>>` 复制/序列化；驱动只拿到授权窗口。
@@ -129,7 +129,7 @@ enumerate → probe → start → (irq/dma) → stop → quiesce → revoke → 
 | W0 | Windows VM 安装/启动/常用应用 | VMM = 用户态服务；虚拟设备（VirtIO 等）由 VMM 的用户态设备模型实现（DriverOps 的普通消费者），走 MMIO/IRQ 能力 | ⬜ P1 |
 | W1 | 无缝窗口/输入/剪贴板/任务栏集成 | 属 UI/合成器与服务层，**不在驱动 ABI**；不新增 Windows 专有能力 | ⬜ P2 |
 | W2 | GPU 直通 + 低延迟显示 | 需要 `Cap<DmaWindow>`/IOMMU 域（GL-04d/GAP-07）+ 设备隔离（ACS）+ GPU reset 质量；3D/游戏走 guest | ⬜ P3 |
-| W3（可选） | 用户态 Win32 子集 | 用户态兼容层；**不跑内核态 Windows 驱动（WDM）** | ⬜ P5 |
+| W3（D103 纳入 1.0；阶段后置） | 用户态 Win32 子集 | 用户态兼容层；**不跑内核态 Windows 驱动（WDM）** | ⬜ P5 |
 
 边界：
 
