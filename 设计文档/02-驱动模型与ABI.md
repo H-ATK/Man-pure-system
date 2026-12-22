@@ -139,7 +139,7 @@ enumerate → probe → start → (irq/dma) → stop → quiesce → revoke → 
 
 ## 6. 覆盖顺序（D58）
 
-P0 GPIO/UART/定时器/中断/I2C/SPI/PWM/ADC → P1 DMA/MMIO/PCI/framebuffer/block/input/network → P2 USB/audio/RTC；P3 WiFi/GPU/camera 不承诺。平台先 x86 QEMU/UEFI，再一个 Cortex-M、一个 SBC。
+P0 GPIO/UART/定时器/中断/I2C/SPI/PWM/ADC → P1 DMA/MMIO/PCI/framebuffer/block/input/network → P2 USB/audio/RTC；P3 WiFi/GPU/camera 原不承诺；**D103 后 GPU/加速器纳入 1.0（阶段后置；不改变 BOMB-01 既有清单）**，WiFi/camera 以设计清单为准。平台先 x86 QEMU/UEFI，再一个 Cortex-M、一个 SBC。
 
 ## 7. 验收（命令 / 产物 / 证据）
 
