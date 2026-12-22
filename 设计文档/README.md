@@ -17,6 +17,8 @@
 > 当前值只认各仓库 `HANDOFF.md`/`status/manifest.json` 与 Gate 清单；本目录是**设计依据**，不是当前实现状态。  
 > 入口：`系统设计路径.md`（总纲/分层/阶段门）；Gate 权威：`C:\Users\20823\Desktop\Man语言开发\规划清单\Man三环Gate清单.md`；验收细则：`04-Gate-S验收与三环出口.md`。
 
+> **D97 模式/能力矩阵（2026-12-22 用户批准）**：Pure 的 ISO/应用/系统组件按 `platform=pure`、`modes`、目标能力与库 `kind`/`supported_modes`/`requires` 检查；`Man-ui-pure-system` 仅 ISO/系统、`Man-ui-application` 仅应用、`Man-ui-embedded` 仅嵌入式；Pure 系统 API/App SDK 不得被嵌入/驱动误用；服务器 1.x 经 GAP-27/声明 SDK；**不是新 Gate/Gate-L must**；实现按语言 GL-08/GAP-16/GAP-20/GAP-22 + 编辑器 26.10；当前未实现；详见语言 19 §4.20/24 §5.6/编辑器 26.10。
+>
 ## 文档索引
 
 | 章 | 文件 | 内容 |
