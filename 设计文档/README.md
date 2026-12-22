@@ -1,4 +1,6 @@
 # Pure 系统设计文档（v2.9，2026-12-19 默认强调色 #8384FF/深浅模式 ED-60 修订 + `.gm`/ED-59 + 受保护会话/ED-58）
+> **D96 三平台分层（2026-12-22 用户批准）**：一套语言核心 + PC/嵌入式/服务器三平台分层。Pure 承接 **PC/桌面层**（Gate-S/P1–P5）与 **服务器 profile**（服务器系统软件 GAP-27 **1.x**；不进 Gate-L/1.0/BOMB must；网络/存储/服务管理按 Pure P1–P4/GAP-27）；不新增语言语法/关键字；嵌入式 UI/驱动不并入 Pure；不改 Gate-S/ED-54/ED-55；详见语言 19 §4.19、17 §5.4、22 GAP-27、24 §5.5。
+> 
 > **2026-12-19 UI 库拆分（用户决定；优先于本目录旧 UI 表述）**：Pure 系统 UI 使用**系统 UI 库** `Man-ui-pure-system`（本地 `pure系统ui库`；U3/U4/桌面壳/合成器）；**应用开发 UI 库** `Man-ui-application`（本地 `Man应用ui库`）供应用/编辑器使用；**嵌入式 UI 库** `Man-ui-embedded`（本地 `embedded系统ui库`）供嵌入式开发，Pure 不消费。三 UI 仓不混用。旧文 `man-ui` 按此拆分：系统 UI/桌面壳/合成器 → `Man-ui-pure-system`；原生应用/普通应用界面 → `Man-ui-application`。旧“共用同一核心”作废；共享边界另定。
 
 > **2026-12-19 驱动库直接拆（ED-51）**：驱动实现归四仓 `Man-driver-core`/`common`/`iso`/`embedded`；**Pure 专用驱动归 `Man-driver-iso`**，Pure 仓库只保留驱动宿主/DriverOps/集成/镜像打包；BSP 留 ISO/嵌入式/板级。详见 `02`、`系统设计路径`、编辑器 26.8.8。
