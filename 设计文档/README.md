@@ -1,5 +1,4 @@
 # Pure 系统设计文档（v2.9，2026-12-19 默认强调色 #8384FF/深浅模式 ED-60 修订 + `.gm`/ED-59 + 受保护会话/ED-58）
-> **D96 三平台分层（2026-12-22 用户批准）**：一套语言核心 + PC/嵌入式/服务器三平台分层。Pure 承接 **PC/桌面层**（Gate-S/P1–P5）与 **服务器 profile**（服务器系统软件 GAP-27 **1.x**；不进 Gate-L/1.0/BOMB must；网络/存储/服务管理按 Pure P1–P4/GAP-27）；不新增语言语法/关键字；嵌入式 UI/驱动不并入 Pure；不改 Gate-S/ED-54/ED-55；详见语言 19 §4.19、17 §5.4、22 GAP-27、24 §5.5。
 > 
 > **2026-12-19 UI 库拆分（用户决定；优先于本目录旧 UI 表述）**：Pure 系统 UI 使用**系统 UI 库** `Man-ui-pure-system`（本地 `pure系统ui库`；U3/U4/桌面壳/合成器）；**应用开发 UI 库** `Man-ui-application`（本地 `Man应用ui库`）供应用/编辑器使用；**嵌入式 UI 库** `Man-ui-embedded`（本地 `embedded系统ui库`）供嵌入式开发，Pure 不消费。三 UI 仓不混用。旧文 `man-ui` 按此拆分：系统 UI/桌面壳/合成器 → `Man-ui-pure-system`；原生应用/普通应用界面 → `Man-ui-application`。旧“共用同一核心”作废；共享边界另定。
 
@@ -17,7 +16,6 @@
 > 当前值只认各仓库 `HANDOFF.md`/`status/manifest.json` 与 Gate 清单；本目录是**设计依据**，不是当前实现状态。  
 > 入口：`系统设计路径.md`（总纲/分层/阶段门）；Gate 权威：`C:\Users\20823\Desktop\Man语言开发\规划清单\Man三环Gate清单.md`；验收细则：`04-Gate-S验收与三环出口.md`。
 
-> **D97 模式/能力矩阵（2026-12-22 用户批准）**：Pure 的 ISO/应用/系统组件按 `platform=pure`、`modes`、目标能力与库 `kind`/`supported_modes`/`requires` 检查；`Man-ui-pure-system` 仅 ISO/系统、`Man-ui-application` 仅应用、`Man-ui-embedded` 仅嵌入式；Pure 系统 API/App SDK 不得被嵌入/驱动误用；服务器 1.x 经 GAP-27/声明 SDK；**不是新 Gate/Gate-L must**；实现按语言 GL-08/GAP-16/GAP-20/GAP-22 + 编辑器 26.10；当前未实现；详见语言 19 §4.20/24 §5.6/编辑器 26.10。
 >
 ## 文档索引
 
