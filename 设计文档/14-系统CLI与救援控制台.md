@@ -179,6 +179,7 @@ update status/apply / rollback             A/B 更新/回滚（管理员/Owner�
 user / passwd / session / lock            账户/会话（按权限）
 pkg install/remove/verify                  包管理（管理员/用户按策略）
 net status / ping / ...                    网络（按能力；救援可无网）
+secgroup list/show/allow/deny/audit       安全组（本地；原“防火墙”；管理需提权/审计；远程默认关）
 reboot / shutdown / rescue                 电源/救援
 ```
 
