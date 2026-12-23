@@ -30,3 +30,5 @@ Man语言开发的pure电脑系统
 - SPDX 标识：`LicenseRef-MITNC-1.0`
 - **性质：source-available，不是 OSI 开源许可证，也不是 FSF 自由软件；GitHub 会显示为 `Other` / custom。**
 - 官方许可证来源：[the-shop/mitnc](https://github.com/the-shop/mitnc)
+
+| **22** | **`22-安全架构、威胁模型与可追踪审计.md`** | **安全架构/威胁模型/可追踪审计（2026-12-23，D108 用户要求）：防入侵/防病毒、默认拒绝/最小权限、L0/L1 不可变、TPM/Secure Boot/IOMMU、A/B/更新/恢复、审计不可抵赖/取证、隐私/本地无云、S0–S7 验收；设计/需求稿，未实现，不夸大绝对安全；不新增 Gate** |
