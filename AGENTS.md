@@ -1,6 +1,7 @@
 # AGENTS.md — Pure 系统（pure-os）
 
 > 许可证：**MITNC-1.0（MIT + NO CLAUDE，SPDX `LicenseRef-MITNC-1.0`）**，见根目录 `LICENSE`；source-available，非 OSI 开源；排除 Anthropic。
+> ⏸️ **2026-12-23 16:50 用户：清单整理中，先只读核对清单，不开始干活（HOLD）。** Pure 设计新增 D110（CLI/凭据/改密 14 §12/22 §12）、D111（文件索引 DB 13 §8.1、安全组/可疑痕迹/IP 国家风险 22 §13）；设计稿未实现、不新增 Gate；服务器线删除（D108）；不夸大绝对安全。
 > **共享规则看 `Man语言开发/AGENTS.md`；决策看 `Man语言开发/设计文档/19`；当前状态看 `Man语言开发/HANDOFF.md`。本文件只写本仓职责/边界/专属规则，不重复全局 D 通知。**
 > **D103（2026-12-22）**：1.0 完整交付 = Gate-L + 全部设计清单项；无排除项；主线先、其他后；BOMB-01 既有清单不变；硬平台边界保留。**Android 相关设计/清单已删除，不得恢复 Android target/JNI/NDK/`.so`/`cdylib`。**
 > **通用纪律**：只写本仓；共享文件/提交前抢 `C:\Users\20823\Desktop\Man本地文件\ai-write.lock`；只 add 自己的文件，不 `git add -A`，不提交他人 WIP；不 force/reset/clean；只推 `main`；不打 tag/不 bump 版本；轮末只清自己启动的进程/孤儿（按 PID/命令行，不全局按名杀）；Gate 未过只写设计/契约，不写实现。

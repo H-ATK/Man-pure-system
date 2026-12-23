@@ -20,6 +20,9 @@ Man语言开发的pure电脑系统
 
 > **D108（2026-12-23 用户）**：服务器线路从 Man 设计文档/1.0/路线图删除；Pure 只做 **PC/桌面**（服务器 profile 删除）；聚焦嵌入式（32/64；仍不支持 8/16）+ 独立生态。**Pure 安全与可追踪**：防入侵/恶意软件、可审计/可追踪、可恢复、本地/无云账号为硬 NFR；威胁模型/审计架构/验收待细化，不承诺绝对安全。
 
+
+> **2026-12-23 16:50 HOLD/清单整理**：只读核对、不开始实现；D110（CLI/凭据/改密 14 §12/22 §12）、D111（文件索引 DB 13 §8.1；安全组/可疑痕迹/IP 国家风险 22 §13）；Pure 安全/可追踪硬 NFR；不夸大绝对安全；不新增 Gate。
+
 ## 许可证
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
